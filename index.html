@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5f1">
+  <meta name="description" content="Para Sempre Nós — nosso cantinho de memórias.">
+  <title>Para Sempre Nós ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Para Sempre Nós">
+        <span class="brand-mark">♡</span>
+        <span>para sempre <strong>nós</strong></span>
+      </a>
+      <div id="accountArea" class="account-area hidden">
+        <span id="userEmail" class="user-email"></span>
+        <button id="logoutBtn" class="button button-quiet button-small">Sair</button>
+      </div>
+    </header>
+
+    <section id="authView" class="auth-wrap">
+      <div class="auth-card">
+        <div class="eyebrow"><span></span> UM LUGAR SÓ NOSSO <span></span></div>
+        <div class="auth-heart">♡</div>
+        <h1>As melhores histórias<br><em>são vividas a dois.</em></h1>
+        <p class="intro">Um cantinho para guardar cada sorriso, cada viagem e todos os momentos que merecem durar para sempre.</p>
+        <form id="authForm" class="auth-form">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="email" placeholder="seu@email.com" required>
+          <label for="password">Senha</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" minlength="6" required>
+          <button id="authSubmit" class="button button-primary" type="submit">Entrar no nosso álbum</button>
+          <button id="toggleAuth" class="text-button" type="button">Ainda não tem conta? Criar conta</button>
+        </form>
+        <p id="authMessage" class="message" role="status"></p>
+        <p class="privacy-note">🔒 Suas lembranças ficam em uma área privada para usuários autorizados.</p>
+      </div>
+    </section>
+
+    <section id="albumView" class="hidden">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> NOSSA HISTÓRIA <span></span></div>
+          <h1>Para Sempre <em>Nós.</em></h1>
+          <p>Pequenos instantes, grandes lembranças.<br>Que a nossa história continue sendo a minha parte favorita.</p>
+          <div class="hero-meta"><span class="meta-heart">♡</span><span id="photoCount">0 lembranças guardadas</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-frame art-back"><span>amor</span></div>
+          <div class="art-frame art-front"><div class="art-sun"></div><div class="art-hill hill-one"></div><div class="art-hill hill-two"></div><span>you & me</span></div>
+          <span class="floating-heart heart-a">♡</span><span class="floating-heart heart-b">✧</span>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div>
+          <p class="section-kicker">NOSSO BAÚ DE MEMÓRIAS</p>
+          <h2>Momentos que ficam</h2>
+        </div>
+        <div class="toolbar-actions">
+          <label class="button button-primary upload-button" for="photoInput">＋ Adicionar fotos</label>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden>
+        </div>
+      </section>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">Todas</button>
+        <button class="filter" data-filter="favorites">♡ Favoritas</button>
+        <span class="filter-note">Cada foto guarda um pedacinho da nossa história.</span>
+      </div>
+
+      <div id="uploadStatus" class="upload-status hidden"></div>
+      <div id="gallery" class="gallery"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">♡</div>
+        <h3>Nosso álbum começa aqui</h3>
+        <p>Adicione a primeira foto e transforme este espaço em uma coleção de momentos inesquecíveis.</p>
+        <label class="button button-outline" for="photoInput">Adicionar primeira foto</label>
+      </div>
+
+      <footer class="footer">
+        <span>Feito com carinho, para guardar o que é especial.</span>
+        <span>♡ Para Sempre Nós</span>
+      </footer>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visualizar fotografia">
+    <button id="closeLightbox" class="lightbox-close" aria-label="Fechar">×</button>
+    <button id="prevPhoto" class="lightbox-arrow" aria-label="Foto anterior">‹</button>
+    <figure><img id="lightboxImage" alt="Lembrança do casal"><figcaption id="lightboxCaption"></figcaption></figure>
+    <button id="nextPhoto" class="lightbox-arrow" aria-label="Próxima foto">›</button>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
